@@ -102,7 +102,7 @@
     <div class="box">
         <strong>Effective Date:</strong> June 28, 2026
         <br>
-        <strong>Last Updated:</strong> November 20, 2026
+        <strong>Last Updated:</strong> December 11, 2026
         <br>
         <strong>Service:</strong> SRE Bot
         <br>
@@ -114,7 +114,9 @@
     <p>
         These Terms of Service ("Terms") govern the use of the
         <strong>SRE Bot</strong> (also known as "Secretary"), a Discord bot
-        operated by <strong>Sky Route Entertainment</strong>.
+        operated by <strong>Sky Route Entertainment</strong>, including its
+        configured server-side logging integration with Sky Route Entertainment
+        Roblox experiences.
     </p>
 
     <p>
@@ -137,6 +139,10 @@
         <li>Discord role management</li>
         <li>Staff and company-owner activity tracking</li>
         <li>Administrative logging</li>
+        <li>
+            Roblox game-session and bus-slot audit logging for operational,
+            security, and moderation investigations
+        </li>
         <li>Voice-channel and soundboard moderation</li>
         <li>Automated moderation of messages sent to a designated honeypot channel</li>
         <li>Authorized administrative commands</li>
@@ -327,20 +333,40 @@
     <p>
         Automated processing may occur when the bot starts, when relevant
         messages or reactions are received, when users interact with buttons or
-        slash commands, and during scheduled activity checks.
+        slash commands, during scheduled activity checks, and when a configured
+        Roblox game server reports a player join, leave, or bus-slot audit event.
     </p>
 
     <h2>11. Records and Logging</h2>
 
     <p>
         The SRE Bot may create operational records and logs in Discord and
-        configured Google Sheets.
+        configured Google Sheets, as well as a server-side SQLite database for
+        game-session and bus-slot audit records.
     </p>
 
     <p>
         These records may include verification information, application data,
         administrative actions, activity information, moderation events, and
         relevant timestamps.
+    </p>
+
+    <p>
+        For configured Roblox experiences, game logs may include a player's
+        Roblox username and user ID, join or leave time, place and server
+        identifiers, and the player count in that server. Bus-slot audit
+        records may include the action, result, reason, asset identifier, and
+        related event details. These records are used for operational review
+        and security or moderation investigations.
+    </p>
+
+    <p>
+        Game-log search commands require the Discord
+        <strong>Manage Server</strong> permission. Successful reports and CSV
+        exports are posted in the channel where a command is used, where they
+        are visible to members who can access that channel. Users should not
+        treat an automated log as conclusive proof of misconduct; records can
+        be incomplete if an event fails to reach the bot.
     </p>
 
     <p>
@@ -352,7 +378,8 @@
 
     <p>
         The SRE Bot relies on third-party services to perform certain functions,
-        including Discord, Roblox services, and Google Sheets.
+        including Discord, Roblox services, Google Sheets, and its bot hosting
+        provider (currently WispByte).
     </p>
 
     <p>

@@ -102,7 +102,7 @@
     <div class="box">
         <strong>Effective Date:</strong> June 28, 2026
         <br>
-        <strong>Last Updated:</strong> November 20, 2026
+        <strong>Last Updated:</strong> December 11, 2026
         <br>
         <strong>Service:</strong> SRE Bot
         <br>
@@ -115,7 +115,9 @@
         This Privacy Policy explains how <strong>Sky Route Entertainment</strong>
         collects, uses, stores, and processes information through the
         <strong>SRE Bot</strong> (also known as "Secretary"), a Discord bot used
-        within Sky Route Entertainment's Discord server and related operations.
+        within Sky Route Entertainment's Discord server and related operations,
+        including server-side logging integrations for configured Roblox
+        experiences.
     </p>
 
     <p>
@@ -171,6 +173,36 @@
         inventory.
     </p>
 
+    <h3>Roblox Game Session and Audit Logs</h3>
+
+    <p>
+        When a Sky Route Entertainment Roblox experience has the SRE game
+        logging integration enabled, its server sends join, leave, and
+        configured bus-slot audit events to the SRE Bot over HTTPS. These
+        records may include:
+    </p>
+
+    <ul>
+        <li>Roblox username and Roblox user ID</li>
+        <li>Join or leave action and the event timestamp</li>
+        <li>Roblox place ID, universe ID, and server/job ID</li>
+        <li>The player count in that server when the event occurred</li>
+        <li>
+            For bus-slot audit events: action, result, reason, asset ID and
+            name, and a suppressed-attempt count when applicable
+        </li>
+        <li>
+            An internal event identifier and the time the bot received the event
+        </li>
+    </ul>
+
+    <p>
+        These game-log event payloads do not include game chat content or the
+        player's IP address. Roblox, Discord, and hosting providers may
+        independently process information under their own services and
+        policies.
+    </p>
+
     <h3>Application Information</h3>
 
     <p>
@@ -217,6 +249,10 @@
         <li>Synchronizing Discord nicknames with Roblox usernames</li>
         <li>Managing company ownership and activity status</li>
         <li>Monitoring required member and owner activity</li>
+        <li>
+            Recording Roblox game joins, leaves, and bus-slot audit events for
+            operational review and security or moderation investigations
+        </li>
         <li>Sending verification and activity notifications</li>
         <li>Maintaining administrative and audit logs</li>
         <li>Moderating voice-channel and soundboard activity</li>
@@ -314,6 +350,18 @@
         configuration and cannot be determined solely from the bot's code.
     </p>
 
+    <p>
+        The configured Roblox presence channel may receive join and leave
+        notifications. A separate bus-audit channel receives denied or failed
+        bus-slot alerts; accepted bus-slot events are stored in the bot's
+        database but are not automatically posted as Discord alerts.
+        Administrators with the required Discord permission can use
+        <code>/gamejoinlogs</code> and <code>/gameaudit</code> to search records
+        and export CSV reports. Successful command reports and their CSV files
+        are posted publicly in the channel where the command is used and can be
+        viewed by anyone with access to that channel.
+    </p>
+
     <h2>7. Local Configuration and Security</h2>
 
     <p>
@@ -380,11 +428,13 @@
 
     <ul>
         <li>Discord and Discord APIs</li>
+        <li>Roblox game servers and Roblox HttpService</li>
         <li>Roblox Users APIs</li>
         <li>Roblox Thumbnails APIs</li>
         <li>Roblox Friends APIs</li>
         <li>Roblox Inventory APIs</li>
         <li>Google Sheets API</li>
+        <li>The bot's hosting provider, currently WispByte</li>
     </ul>
 
     <p>
@@ -407,6 +457,16 @@
     </p>
 
     <p>
+        Roblox game session and audit records in the bot's SQLite database
+        currently have no automatic expiration period. They remain until an
+        operator deletes the records or database, or the hosting storage is
+        otherwise removed. Where backups exist, copies may remain until those
+        backups are replaced or deleted. Discord notifications and CSV reports
+        are separate copies and remain subject to the Discord server's
+        permissions and retention practices.
+    </p>
+
+    <p>
         For honeypot moderation, Discord is asked to delete the member's
         messages from the preceding seven days across the server. The bot's
         local honeypot state retains the configured channel ID, notice message
@@ -422,13 +482,18 @@
     <h2>12. Data Deletion</h2>
 
     <p>
-        The current SRE Bot implementation does not provide a user-facing command
-        for deleting personal information from its verification records.
+        The current SRE Bot implementation does not provide a user-facing
+        command for deleting personal information from verification, game
+        session, or audit records. Game-log search commands can retrieve and
+        export matching records but do not delete them.
     </p>
 
     <p>
         Users who have questions regarding information processed by the SRE Bot
-        may contact Sky Route Entertainment using the contact information below.
+        or wish to make a deletion request may contact Sky Route Entertainment
+        using the contact information below. Requests may require removal from
+        the database and relevant Discord messages; third-party copies remain
+        subject to the applicable provider's processes.
     </p>
 
     <h2>13. Changes to This Privacy Policy</h2>
