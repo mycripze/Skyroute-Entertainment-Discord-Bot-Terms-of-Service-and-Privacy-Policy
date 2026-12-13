@@ -102,7 +102,7 @@
     <div class="box">
         <strong>Effective Date:</strong> June 28, 2026
         <br>
-        <strong>Last Updated:</strong> December 11, 2026
+        <strong>Last Updated:</strong> December 13, 2026
         <br>
         <strong>Service:</strong> SRE Bot
         <br>
@@ -141,6 +141,8 @@
         <li>Discord server, channel, role, and message information</li>
         <li>Message content in configured verification channels; honeypot message events, sender IDs, and role membership</li>
         <li>Reactions and interaction information</li>
+        <li>Weekly Step 1 eligibility reactions and authorized reviewer decisions</li>
+        <li>Applicant and reviewer IDs, screening-role status, and review timestamps</li>
         <li>Voice-channel state information</li>
         <li>Application and verification messages</li>
         <li>Relevant timestamps</li>
@@ -149,9 +151,9 @@
     <h3>Roblox Information</h3>
 
     <p>
-        When a Roblox username is submitted for verification, the SRE Bot may
-        send that username to Roblox services and retrieve publicly available
-        account information.
+        When a Roblox username is submitted for weekly Step 1 review or used
+        with a Roblox lookup command, the SRE Bot may send it to Roblox services
+        and retrieve account information needed for that operation.
     </p>
 
     <ul>
@@ -220,6 +222,15 @@
         <li>Application message content</li>
         <li>Verification and activity timestamps</li>
         <li>Member activity and status information</li>
+        <li>
+            For weekly Step 1 applications: Roblox profile ID and link,
+            self-reported Roblox account age, self-reported age, reason for
+            applying, application text, and the applicant's Discord identity
+        </li>
+        <li>
+            Step 1 selection results, reviewer identity and decision, and the
+            bot's account assessment and reason
+        </li>
     </ul>
 
     <p>
@@ -242,6 +253,11 @@
     <ul>
         <li>Verifying Roblox accounts</li>
         <li>Checking Roblox account eligibility</li>
+        <li>
+            Running weekly Step 1 selection, routing selected applicants to a
+            forum post, and tracking application and review deadlines
+        </li>
+        <li>Recording human Step 1 decisions alongside the bot's account assessment</li>
         <li>Processing company applications</li>
         <li>Recording additional company applications and owner decisions</li>
         <li>Recording Step 3 verification information</li>
@@ -263,30 +279,51 @@
     <h2>4. Roblox Verification</h2>
 
     <p>
-        During Step 1 verification, the SRE Bot may send a submitted Roblox
-        username to Roblox APIs to determine whether the account exists and to
-        retrieve information such as the account's profile, avatar, follower
-        count, following count, creation date, and inventory-related status.
+        For weekly Step 1, the bot collects check-mark reactions from unverified
+        members, then randomly selects up to the configured weekly limit
+        (currently three) after the configured reaction window (currently two
+        days). Selected members receive a screening role and may submit their
+        application in the week's forum post before the shared weekly deadline.
+        At the deadline, the post is locked and archived. Members who did not
+        submit lose the screening role; the unverified role is retained.
     </p>
 
     <p>
-        The bot calculates the account's age and checks whether it meets the
-        configured minimum requirement of <strong>445 days</strong>.
+        The bot does not automatically audit or react to an application when it
+        is posted. Once a configured reviewer reacts with ✅ or ❌, the bot
+        checks the Roblox username and submitted profile details, retrieves the
+        account creation date, and reports whether the account meets the
+        configured minimum age of <strong>445 days</strong>. The bot performs
+        this assessment for both reviewer approvals and rejections. An
+        authorized reviewer's decision is final for this process; approval may
+        proceed even if the bot reports a failed or inconclusive assessment.
     </p>
 
     <p>
-        Retrieved verification information may be summarized in Discord audit
-        messages. The bot does not directly store a user's Roblox email address,
-        IP address, or cookies.
+        The reviewer is notified when the outcome is recorded. The reviewer
+        decision and reviewer ID, Roblox and Discord identifiers, timestamp,
+        applicant age, bot assessment, and bot reason are written to the
+        configured Google Sheet. A corresponding audit record is sent to the
+        configured Discord audit channel. Application text, including the
+        applicant's stated reason, remains in the forum post and may be included
+        in the audit record. The bot does not directly store a user's Roblox
+        email address, IP address, or cookies.
+    </p>
+
+    <p>
+        Other Roblox lookup functions, such as <code>/find</code>, may also
+        retrieve a display name, avatar URL, follower and following counts,
+        and inventory-related verification status. These lookups are distinct
+        from the weekly Step 1 review.
     </p>
 
     <h2>5. Google Sheets</h2>
 
     <p>
-        Step 3 verification and approved additional company application records
-        are stored in Google Sheets through the Google Sheets API. An
-        additional-company record is written to the target company's configured
-        sheet.
+        Step 1 review outcomes (approved or rejected), Step 3 verification
+        records, and approved additional-company application records are stored
+        in Google Sheets through the Google Sheets API. Step 1 records are
+        grouped by week in the configured spreadsheet.
     </p>
 
     <p>
@@ -308,6 +345,7 @@
         <li>Main company and additional company requested</li>
         <li>Requested position and application message URL</li>
         <li>Application approval timestamp</li>
+        <li>Step 1 reviewer identity, reviewer ID, decision, and bot assessment/reason</li>
     </ul>
 
     <p>
@@ -323,6 +361,14 @@
         verification results, audit information, moderation alerts, activity
         notices, soundboard logs, application information, and automated
         notifications.
+    </p>
+
+    <p>
+        The bot also keeps a local weekly Step 1 state file so it can resume
+        scheduling and review processing after restarts. It may contain week
+        numbers and deadlines, selected applicant and reviewer IDs, Discord
+        message IDs, parsed application fields, review outcomes, and processing
+        status. It does not automatically expire this state.
     </p>
 
     <p>
@@ -453,6 +499,14 @@
         Information may remain in Discord messages, Google Sheets, local
         configuration, or other operational records until it is manually
         changed, removed, or otherwise affected by the relevant service's
+        retention controls.
+    </p>
+
+    <p>
+        Weekly Step 1 selections, parsed application fields, and review state
+        remain in the bot's local state file without automatic expiry. Step 1
+        spreadsheet rows and Discord application/audit messages also remain
+        until manually deleted or affected by the respective service's
         retention controls.
     </p>
 

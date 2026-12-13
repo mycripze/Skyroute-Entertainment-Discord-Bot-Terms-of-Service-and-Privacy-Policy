@@ -102,7 +102,7 @@
     <div class="box">
         <strong>Effective Date:</strong> June 28, 2026
         <br>
-        <strong>Last Updated:</strong> December 11, 2026
+        <strong>Last Updated:</strong> December 13, 2026
         <br>
         <strong>Service:</strong> SRE Bot
         <br>
@@ -151,25 +151,40 @@
     <h2>3. Roblox Verification</h2>
 
     <p>
-        The SRE Bot may verify a Roblox account submitted by a user as part of
-        the server's verification process.
+        Step 1 uses a weekly application process. At the start of each configured
+        week, the bot announces an application opportunity and collects check-mark
+        reactions from unverified members. After the configured reaction period
+        (currently two days), the bot randomly selects up to the configured
+        number of eligible reactors (currently three) and gives them a screening
+        role so they can submit an application in that week's forum post.
     </p>
 
     <p>
-        Step 1 verification checks information obtained through Roblox services,
-        including account existence, profile information, avatar information,
-        follower and following counts, account creation date, and
-        inventory-related information.
+        Selected members must submit their application before the weekly
+        deadline. At the end of the week, the forum post is locked and archived.
+        A selected member who does not submit by the deadline loses the screening
+        role and returns to the waiting process. Rejected applicants also lose
+        the screening role and return to the waiting process.
     </p>
 
     <p>
-        A Roblox account must be at least <strong>445 days old</strong> to meet
-        the configured Step 1 account-age requirement.
+        Step 1 applications are not automatically approved or rejected when
+        submitted. Only configured reviewers may decide an application by
+        reacting with a check mark (approve) or an X (reject). After a reviewer
+        reacts, the bot checks the submitted Roblox username and profile details
+        against Roblox services and reports its own account-age assessment,
+        including whether the account meets the configured minimum of
+        <strong>445 days</strong>.
     </p>
 
     <p>
-        Verification results may affect whether the user proceeds through the
-        server's verification process.
+        The authorized reviewer's decision controls the outcome. A human
+        approval may proceed even if the bot reports that the account-age check
+        failed or could not be completed. The bot records both the reviewer
+        decision and its own assessment in the configured audit channel and
+        Google Sheet. Approved applicants receive the configured Step 2 role;
+        the unverified role is retained. The bot does not guarantee that an
+        application will be selected or approved.
     </p>
 
     <h2>4. Company Applications</h2>
@@ -243,8 +258,8 @@
     </p>
 
     <p>
-        During Roblox verification, the bot may also change a member's Discord
-        nickname to the submitted Roblox username.
+        During Step 3 verification or authorized manual registration, the bot
+        may change a member's Discord nickname to the submitted Roblox username.
     </p>
 
     <p>
@@ -347,8 +362,9 @@
 
     <p>
         These records may include verification information, application data,
-        administrative actions, activity information, moderation events, and
-        relevant timestamps.
+        weekly Step 1 selections, reviewer decisions and reviewer IDs, the bot's
+        account assessment, administrative actions, activity information,
+        moderation events, and relevant timestamps.
     </p>
 
     <p>
